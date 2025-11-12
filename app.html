@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Barbearia Inteligente | Gestão Omnichannel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #e4e4e7;
+            background: #09090b;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 80px 40px;
+            background: #18181b;
+            border-radius: 0;
+            margin-bottom: 60px;
+            border-bottom: 1px solid #27272a;
+            position: relative;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #10b981, #3b82f6, #8b5cf6);
+        }
+
+        header h1 {
+            font-size: 3.5em;
+            color: #ffffff;
+            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        header .subtitle {
+            font-size: 1.3em;
+            color: #a1a1aa;
+            margin-bottom: 15px;
+            font-weight: 400;
+        }
+
+        header .tagline {
+            font-size: 1em;
+            color: #71717a;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        .visao-geral {
+            background: #18181b;
+            padding: 50px;
+            border-radius: 12px;
+            margin-bottom: 40px;
+            border: 1px solid #27272a;
+        }
+
+        .visao-geral h2 {
+            color: #ffffff;
+            font-size: 2.2em;
+            margin-bottom: 25px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .visao-geral p {
+            font-size: 1.1em;
+            color: #a1a1aa;
+            line-height: 1.9;
+        }
+
+        .visao-geral p strong {
+            color: #10b981;
+        }
+
+        .funcionalidades {
+            background: #18181b;
+            padding: 50px;
+            border-radius: 12px;
+            margin-bottom: 40px;
+            border: 1px solid #27272a;
+        }
+
+        .funcionalidades h2 {
+            color: #ffffff;
+            font-size: 2.2em;
+            margin-bottom: 40px;
+            text-align: center;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .funcionalidade-item {
+            background: #27272a;
+            padding: 35px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 3px solid #10b981;
+            transition: all 0.3s ease;
+        }
+
+        .funcionalidade-item:hover {
+            background: #2d2d30;
+            border-left-color: #3b82f6;
+            transform: translateX(5px);
+        }
+
+        .funcionalidade-item h3 {
+            color: #ffffff;
+            font-size: 1.4em;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .funcionalidade-item ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .funcionalidade-item ul li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+            color: #a1a1aa;
+            font-size: 0.95em;
+        }
+
+        .funcionalidade-item ul li:before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .canais {
+            background: #18181b;
+            padding: 50px;
+            border-radius: 12px;
+            margin-bottom: 40px;
+            border: 1px solid #27272a;
+        }
+
+        .canais h2 {
+            font-size: 2.2em;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #ffffff;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .canais > p {
+            text-align: center;
+            color: #71717a;
+            font-size: 1em;
+            margin-bottom: 30px;
+        }
+
+        .canais-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .canal-item {
+            background: #27272a;
+            padding: 35px;
+            border-radius: 8px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid #3f3f46;
+        }
+
+        .canal-item:hover {
+            border-color: #10b981;
+            transform: translateY(-5px);
+            background: #2d2d30;
+        }
+
+        .canal-item .emoji {
+            font-size: 3.5em;
+            margin-bottom: 15px;
+            filter: grayscale(20%);
+        }
+
+        .canal-item h3 {
+            color: #e4e4e7;
+            font-size: 1.1em;
+            font-weight: 500;
+        }
+
+        .investimento {
+            background: #18181b;
+            padding: 50px;
+            border-radius: 12px;
+            margin-bottom: 40px;
+            border: 1px solid #27272a;
+        }
+
+        .investimento h2 {
+            color: #ffffff;
+            font-size: 2.2em;
+            margin-bottom: 40px;
+            text-align: center;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .preco-destaque {
+            background: #27272a;
+            border: 1px solid #3f3f46;
+            padding: 45px;
+            border-radius: 8px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .preco-total {
+            font-size: 4em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #10b981, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .preco-label {
+            color: #71717a;
+            font-size: 1em;
+            margin-bottom: 30px;
+        }
+
+        .preco-parcelado {
+            font-size: 1.6em;
+            margin-top: 25px;
+            padding: 25px;
+            background: #18181b;
+            border-radius: 8px;
+            border: 1px solid #3f3f46;
+            color: #e4e4e7;
+        }
+
+        .preco-parcelado strong {
+            color: #10b981;
+        }
+
+        .inclui-lista {
+            text-align: left;
+            max-width: 700px;
+            margin: 40px auto;
+            background: #27272a;
+            padding: 35px;
+            border-radius: 8px;
+            border: 1px solid #3f3f46;
+        }
+
+        .inclui-lista h3 {
+            color: #ffffff;
+            margin-bottom: 25px;
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: 600;
+        }
+
+        .inclui-lista ul {
+            list-style: none;
+        }
+
+        .inclui-lista ul li {
+            padding: 12px 0;
+            padding-left: 35px;
+            position: relative;
+            color: #a1a1aa;
+        }
+
+        .inclui-lista ul li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+            font-size: 1.5em;
+        }
+
+        .contrato-info {
+            background: #27272a;
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 3px solid #3b82f6;
+            margin-top: 25px;
+            text-align: left;
+        }
+
+        .contrato-info strong {
+            color: #ffffff;
+        }
+
+        .contrato-info p {
+            margin-top: 10px;
+            color: #a1a1aa;
+            line-height: 1.7;
+        }
+
+        .prazo {
+            background: #18181b;
+            padding: 50px;
+            border-radius: 12px;
+            margin-bottom: 40px;
+            border: 1px solid #27272a;
+        }
+
+        .prazo h2 {
+            color: #ffffff;
+            font-size: 2.2em;
+            margin-bottom: 40px;
+            text-align: center;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .timeline {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .timeline-item {
+            background: #27272a;
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #3f3f46;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover {
+            border-color: #10b981;
+            transform: translateY(-5px);
+        }
+
+        .timeline-item .numero {
+            font-size: 3em;
+            color: #10b981;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .timeline-item h4 {
+            color: #e4e4e7;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+        }
+
+        .timeline-item p {
+            color: #a1a1aa;
+            font-size: 0.95em;
+        }
+
+        .diferenciais {
+            background: #18181b;
+            padding: 50px;
+            border-radius: 12px;
+            margin-bottom: 40px;
+            border: 1px solid #27272a;
+        }
+
+        .diferenciais h2 {
+            font-size: 2.2em;
+            margin-bottom: 40px;
+            text-align: center;
+            color: #ffffff;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .diferenciais-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .diferencial-item {
+            background: #27272a;
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid #3f3f46;
+            transition: all 0.3s ease;
+        }
+
+        .diferencial-item:hover {
+            border-color: #3b82f6;
+            transform: translateY(-5px);
+            background: #2d2d30;
+        }
+
+        .diferencial-item .icone {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+
+        .diferencial-item h4 {
+            color: #ffffff;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+        }
+
+        .diferencial-item p {
+            color: #a1a1aa;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        footer {
+            background: #18181b;
+            padding: 40px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid #27272a;
+            border-top: 3px solid #10b981;
+        }
+
+        footer p {
+            color: #71717a;
+            font-size: 0.95em;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.2em;
+            }
+
+            header .subtitle {
+                font-size: 1.1em;
+            }
+
+            .preco-total {
+                font-size: 2.8em;
+            }
+
+            .preco-parcelado {
+                font-size: 1.3em;
+            }
+
+            .funcionalidades,
+            .prazo,
+            .diferenciais,
+            .investimento {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💈 Sistema de Barbearia Inteligente</h1>
+            <p class="subtitle">Plataforma de Gestão Omnichannel</p>
+            <p class="tagline">Sistema integrado de gestão, agendamento e comunicação automatizada para barbearias modernas</p>
+        </header>
+
+        <section class="visao-geral">
+            <h2>📌 Visão Geral do Projeto</h2>
+            <p>
+                Sistema completo de <strong>gestão para barbearias</strong> com integração nativa aos principais canais de comunicação (WhatsApp, Instagram e Facebook), centralizando dados de clientes, controle de agendamentos e automação de comunicação em uma única plataforma.
+            </p>
+            <p style="margin-top: 15px;">
+                A solução oferece <strong>automação inteligente</strong> de processos, reduzindo faltas, otimizando o tempo da equipe e aumentando a taxa de retorno de clientes através de follow-ups personalizados.
+            </p>
+        </section>
+
+        <section class="funcionalidades">
+            <h2>⚙️ Funcionalidades Principais</h2>
+
+            <div class="funcionalidade-item">
+                <h3>🔹 Gestão de Agendamentos</h3>
+                <ul>
+                    <li>Controle completo de horários e disponibilidade</li>
+                    <li>Agendamento direto pelo WhatsApp, Instagram ou Facebook</li>
+                    <li>Confirmações e lembretes automáticos</li>
+                    <li>Reagendamento e cancelamento automatizado</li>
+                    <li>Histórico completo de clientes e atendimentos</li>
+                </ul>
+            </div>
+
+            <div class="funcionalidade-item">
+                <h3>🔹 Base Unificada de Clientes</h3>
+                <ul>
+                    <li>Dados completos (nome, telefone, redes sociais, datas importantes)</li>
+                    <li>Histórico de serviços e preferências</li>
+                    <li>Identificação de clientes inativos (sem corte há X dias)</li>
+                    <li>Segmentação automática (novos, aniversariantes, VIPs, etc)</li>
+                </ul>
+            </div>
+
+            <div class="funcionalidade-item">
+                <h3>🔹 Follow-up e Fidelização</h3>
+                <ul>
+                    <li>Relembrar clientes inativos automaticamente</li>
+                    <li>Parabenizar aniversariantes com cupom exclusivo</li>
+                    <li>Agradecimento pós-atendimento personalizado</li>
+                    <li>Programa de fidelidade digital (ex: 5º corte com desconto)</li>
+                </ul>
+            </div>
+
+            <div class="funcionalidade-item">
+                <h3>🔹 Bot de Atendimento Inteligente</h3>
+                <ul>
+                    <li>Disponível em WhatsApp, Instagram e Facebook</li>
+                    <li>Capaz de agendar horários, responder dúvidas e mostrar promoções</li>
+                    <li>Atuação 24h, reduzindo a necessidade de atendimento manual</li>
+                    <li>Encaminhamento para humano quando necessário</li>
+                </ul>
+            </div>
+
+            <div class="funcionalidade-item">
+                <h3>🔹 Painel Administrativo</h3>
+                <ul>
+                    <li>Acesso exclusivo do gestor</li>
+                    <li>Relatórios de agendamentos, faturamento e desempenho da equipe</li>
+                    <li>Estatísticas de retorno de clientes e cortes realizados</li>
+                    <li>Controle de barbeiros e disponibilidade</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="canais">
+            <h2>💬 Canais Integrados</h2>
+            <p>Base unificada de clientes com histórico centralizado em tempo real</p>
+            <div class="canais-grid">
+                <div class="canal-item">
+                    <div class="emoji">💚</div>
+                    <h3>WhatsApp Business</h3>
+                </div>
+                <div class="canal-item">
+                    <div class="emoji">💜</div>
+                    <h3>Instagram Direct</h3>
+                </div>
+                <div class="canal-item">
+                    <div class="emoji">💙</div>
+                    <h3>Facebook Messenger</h3>
+                </div>
+            </div>
+        </section>
+
+        <section class="investimento">
+            <h2>💰 Modelo de Investimento</h2>
+            
+            <div class="preco-destaque">
+                <div class="preco-total">€4.200</div>
+                <p class="preco-label">Valor Total do Projeto</p>
+                
+                <div class="preco-parcelado">
+                    <strong>12x de €350/mês</strong>
+                    <p style="font-size: 0.85em; margin-top: 12px; color: #71717a;">Contrato anual com manutenção e suporte inclusos</p>
+                </div>
+            </div>
+
+            <div class="inclui-lista">
+                <h3>Recursos Incluídos</h3>
+                <ul>
+                    <li>Desenvolvimento completo e personalização do sistema</li>
+                    <li>Infraestrutura VPS e manutenção mensal</li>
+                    <li>Atualizações e suporte técnico contínuo</li>
+                    <li>Integração com APIs e serviços de IA</li>
+                    <li>Painel administrativo completo</li>
+                    <li>Sistema de automações personalizadas</li>
+                    <li>Segurança e backup automático de dados</li>
+                </ul>
+            </div>
+
+            <div class="contrato-info">
+                <strong>📄 Termos do Contrato</strong>
+                <p>
+                    Contrato de 12 meses com possibilidade de cancelamento após o 6º mês, mediante aviso prévio de 30 dias.
+                </p>
+            </div>
+        </section>
+
+        <section class="prazo">
+            <h2>📅 Prazo de Entrega</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="numero">5</div>
+                    <h4>Dias Úteis</h4>
+                    <p>Levantamento de requisitos e layout</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="numero">15</div>
+                    <h4>Dias Úteis</h4>
+                    <p>Desenvolvimento inicial do sistema</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="numero">10</div>
+                    <h4>Dias Úteis</h4>
+                    <p>Integrações e testes finais</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="numero">30</div>
+                    <h4>Dias Úteis</h4>
+                    <p><strong>Total para entrega completa</strong></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="diferenciais">
+            <h2>🔒 Diferenciais do Sistema</h2>
+            <div class="diferenciais-grid">
+                <div class="diferencial-item">
+                    <div class="icone">🎨</div>
+                    <h4>100% Customizado</h4>
+                    <p>Sistema personalizado à identidade da sua barbearia</p>
+                </div>
+                <div class="diferencial-item">
+                    <div class="icone">🔗</div>
+                    <h4>Integrações Oficiais</h4>
+                    <p>Conexão direta com canais sociais verificados</p>
+                </div>
+                <div class="diferencial-item">
+                    <div class="icone">🤖</div>
+                    <h4>IA Exclusiva</h4>
+                    <p>Atendimento e automações inteligentes personalizadas</p>
+                </div>
+                <div class="diferencial-item">
+                    <div class="icone">🔐</div>
+                    <h4>LGPD Compliant</h4>
+                    <p>Cumprimento total da lei de proteção de dados</p>
+                </div>
+                <div class="diferencial-item">
+                    <div class="icone">👨‍💻</div>
+                    <h4>Suporte Dedicado</h4>
+                    <p>Atendimento humano sempre disponível</p>
+                </div>
+                <div class="diferencial-item">
+                    <div class="icone">📊</div>
+                    <h4>Relatórios Completos</h4>
+                    <p>Análises detalhadas do seu negócio</p>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p style="color: #e4e4e7; font-size: 1em; margin-bottom: 10px;">
+                <strong>Sistema de Barbearia Inteligente</strong>
+            </p>
+            <p>
+                Plataforma integrada de gestão omnichannel para modernização de barbearias
+            </p>
+            <p style="margin-top: 25px; font-size: 0.85em;">
+                © 2025 Todos os direitos reservados
+            </p>
+        </footer>
+    </div>
+</body>
+</html>
